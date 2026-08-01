@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <Version>2.3.11</Version>
+    <AssemblyVersion>2.3.11.0</AssemblyVersion>
+    <FileVersion>2.3.11.0</FileVersion>
+    <AssemblyInformationalVersion>2.3.11</AssemblyInformationalVersion>
+  </PropertyGroup>
+</Project>

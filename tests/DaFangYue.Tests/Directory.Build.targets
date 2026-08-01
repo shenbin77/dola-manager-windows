@@ -1,0 +1,8 @@
+<Project>
+  <!-- The copied test project contains a mojibake ProjectReference. Replace it at
+       build time without rewriting the user's existing test project. -->
+  <ItemGroup>
+    <ProjectReference Remove="@(ProjectReference)" />
+    <ProjectReference Include="..\..\src\豆包多开管理器.csproj" />
+  </ItemGroup>
+</Project>

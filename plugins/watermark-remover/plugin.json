@@ -1,0 +1,13 @@
+{
+  "id": "watermark-remover",
+  "name": "FFmpeg视频去水印",
+  "version": "1.0.0",
+  "description": "使用FFmpeg delogo滤镜去除视频水印",
+  "type": "watermark-remover",
+  "enabled": true,
+  "entryPoint": "remove_watermark.py",
+  "config": {
+    "ffmpeg_path": "ffmpeg",
+    "watermark_region": "bottom-right-auto"
+  }
+}

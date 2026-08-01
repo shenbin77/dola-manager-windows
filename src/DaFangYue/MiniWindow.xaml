@@ -1,0 +1,109 @@
+<Window x:Class="DaFangYue.MiniWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="豆包DOLA" 
+        Icon="pack://application:,,,/Assets/cute-manager.png"
+        Width="200" Height="120"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border Background="#1F2937" 
+            CornerRadius="12" 
+            BorderBrush="#374151" 
+            BorderThickness="1"
+            Margin="5">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="2" BlurRadius="10" Opacity="0.3"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="28"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏 -->
+            <Border Grid.Row="0" Background="#111827" CornerRadius="12,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Image Source="pack://application:,,,/Assets/cute-manager.png"
+                           Width="16"
+                           Height="16"
+                           Margin="10,0,6,0"
+                           VerticalAlignment="Center"/>
+                    <TextBlock Text="豆包DOLA" 
+                               Grid.Column="1"
+                               Foreground="#E5E7EB" 
+                               FontSize="12" 
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="0,0"/>
+                    <Button x:Name="CloseButton" 
+                            Grid.Column="2"
+                            Content="×" 
+                            Width="24" 
+                            Height="24"
+                            HorizontalAlignment="Right"
+                            Margin="0,0,4,0"
+                            Background="Transparent"
+                            Foreground="#9CA3AF"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Click="CloseButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- 内容区 -->
+            <StackPanel Grid.Row="1" Margin="12,8">
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <Ellipse x:Name="StatusIndicator" Width="8" Height="8" Fill="#22C55E" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="AccountText" Text="未登录" Foreground="#E5E7EB" FontSize="11"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock Text="额度: " Foreground="#9CA3AF" FontSize="10"/>
+                    <TextBlock x:Name="QuotaText" Text="--" Foreground="#22C55E" FontSize="10"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock Text="任务: " Foreground="#9CA3AF" FontSize="10"/>
+                    <TextBlock x:Name="TaskText" Text="0/0" Foreground="#3B82F6" FontSize="10"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- 底部按钮 -->
+            <Border Grid.Row="2" Background="#111827" CornerRadius="0,0,12,12">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="RestoreButton"
+                            Content="还原" 
+                            Width="60" 
+                            Height="22"
+                            Margin="4,0"
+                            Background="#374151"
+                            Foreground="#E5E7EB"
+                            BorderThickness="0"
+                            FontSize="10"
+                            Click="RestoreButton_Click"/>
+                    <Button x:Name="HideButton"
+                            Content="隐藏" 
+                            Width="60" 
+                            Height="22"
+                            Margin="4,0"
+                            Background="#374151"
+                            Foreground="#E5E7EB"
+                            BorderThickness="0"
+                            FontSize="10"
+                            Click="HideButton_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

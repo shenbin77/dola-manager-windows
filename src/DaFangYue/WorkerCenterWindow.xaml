@@ -1,0 +1,104 @@
+<Window x:Class="DaFangYue.WorkerCenterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Worker 运行面板"
+        Icon="pack://application:,,,/Assets/cute-manager.png"
+        Width="780" Height="610" MinWidth="680" MinHeight="540"
+        WindowStartupLocation="CenterOwner"
+        Background="#F3F4F6"
+        ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#111827" Padding="20,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Worker 运行面板" Foreground="White" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock Text="视频生产与账号登录使用独立执行槽" Foreground="#9CA3AF" FontSize="12" Margin="0,5,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock x:Name="RuntimeModeTextBlock" Text="加载中" Foreground="#A7F3D0" FontSize="12" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="UpdatedAtTextBlock" Text="--:--:--" Foreground="#9CA3AF" FontSize="11" Margin="0,5,0,0" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="16,14,16,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,8,0">
+                <StackPanel><TextBlock Text="当前生效并发" Foreground="#6B7280" FontSize="11"/><TextBlock x:Name="VideoCapacityTextBlock" Text="0 / 0" Foreground="#111827" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,8,0">
+                <StackPanel><TextBlock Text="等待任务" Foreground="#6B7280" FontSize="11"/><TextBlock x:Name="PendingCountTextBlock" Text="0" Foreground="#111827" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,8,0">
+                <StackPanel><TextBlock Text="可用 / 占用账号" Foreground="#6B7280" FontSize="11"/><TextBlock x:Name="LeaseCountTextBlock" Text="0 / 0" Foreground="#111827" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="12,10">
+                <StackPanel><TextBlock Text="登录维护" Foreground="#6B7280" FontSize="11"/><TextBlock x:Name="LoginSummaryTextBlock" Text="空闲" Foreground="#111827" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+            </Border>
+        </Grid>
+
+        <Border x:Name="RiskBanner" Grid.Row="2" Visibility="Collapsed" Background="#FFFBEB" BorderBrush="#F59E0B" BorderThickness="1" CornerRadius="6" Padding="12,9" Margin="16,0,16,10">
+            <TextBlock x:Name="RiskTextBlock" Foreground="#92400E" FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="16,0">
+            <StackPanel>
+                <TextBlock Text="视频并发槽" Foreground="#374151" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <StackPanel x:Name="WorkerRowsPanel"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="4" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="14,11" Margin="16,10,16,0">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="账号登录维护" Foreground="#374151" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="LoginLaneDetailTextBlock" Text="空闲，可接收新 Profile 登录" Foreground="#6B7280" FontSize="11" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" x:Name="LoginLaneBadge" Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="5" Padding="10,5" VerticalAlignment="Center">
+                    <TextBlock x:Name="LoginLaneBadgeTextBlock" Text="空闲" Foreground="#047857" FontSize="11" FontWeight="SemiBold"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="5" Background="#E5E7EB" Padding="16,11" Margin="0,14,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="TaskTotalsTextBlock" Text="完成 0 · 失败 0" Foreground="#4B5563" FontSize="11" VerticalAlignment="Center" Margin="0,0,22,0"/>
+                    <TextBlock Text="视频并发数" Foreground="#6B7280" FontSize="11" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <StackPanel x:Name="ConcurrencyButtonsPanel" Orientation="Horizontal">
+                        <Button Content="1" Tag="1" Width="30" Height="26" Margin="0,0,4,0" Click="ConcurrencyButton_Click" ToolTip="设置并发 1；登录维护不占视频并发"/>
+                        <Button Content="2" Tag="2" Width="30" Height="26" Margin="0,0,4,0" Click="ConcurrencyButton_Click" ToolTip="设置并发 2；风险信号仍会自动降级"/>
+                        <Button Content="3" Tag="3" Width="30" Height="26" Margin="0,0,4,0" Click="ConcurrencyButton_Click" ToolTip="设置并发 3；风险信号仍会自动降级"/>
+                        <Button Content="5" Tag="5" Width="30" Height="26" Margin="0,0,4,0" Click="ConcurrencyButton_Click" ToolTip="设置并发 5；需要资格证据才会生效"/>
+                        <Button Content="7" Tag="7" Width="30" Height="26" Margin="0,0,4,0" Click="ConcurrencyButton_Click" ToolTip="设置并发 7；需要资格证据才会生效"/>
+                        <Button Content="9" Tag="9" Width="30" Height="26" Margin="0,0,4,0" Click="ConcurrencyButton_Click" ToolTip="设置并发 9；需要资格证据才会生效"/>
+                        <Button Content="12" Tag="12" Width="36" Height="26" Click="ConcurrencyButton_Click" ToolTip="设置并发 12；需要资格证据才会生效"/>
+                    </StackPanel>
+                    <Button Content="验证并生效" Width="88" Height="26" Margin="10,0,0,0" Click="ApplyQualifiedConcurrencyButton_Click" ToolTip="用当前运行证据解除保护，让设置并发成为实际生效并发"/>
+                </WrapPanel>
+                <Button Grid.Column="1" Content="刷新" Width="76" Height="30" Margin="0,0,8,0" Click="RefreshButton_Click"/>
+                <Button Grid.Column="2" Content="关闭" Width="76" Height="30" IsCancel="True" Click="CloseButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

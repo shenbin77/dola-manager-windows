@@ -1,0 +1,195 @@
+<Window x:Class="DaFangYue.FirstRunWizard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="欢迎使用豆包/DOLA多开管理器" 
+        Width="700" Height="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F3F4F6">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 标题 -->
+        <Border Grid.Row="0" Padding="30,25">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#3B82F6" Offset="0"/>
+                    <GradientStop Color="#8B5CF6" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock x:Name="VersionTitleTextBlock" Text="豆包/DOLA多开管理器" 
+                           FontSize="24" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="专业级多账号管理工具" 
+                           FontSize="14" Foreground="#E0E7FF" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- 内容 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="20">
+            <StackPanel x:Name="ContentPanel">
+                <!-- 第1步：功能介绍 -->
+                <Border x:Name="Step1" Background="White" CornerRadius="12" Padding="25" Margin="0,0,0,15" 
+                        BorderBrush="#E5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="📋 核心功能" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Grid.Row="0" Margin="0,0,10,10">
+                                <TextBlock Text="🟢 自动保活" FontWeight="SemiBold" Foreground="#059669"/>
+                                <TextBlock Text="每3小时自动刷新，防止掉线" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Grid.Row="0" Margin="10,0,0,10">
+                                <TextBlock Text="💾 内存管理" FontWeight="SemiBold" Foreground="#059669"/>
+                                <TextBlock Text="空闲自动挂起，支持更多账号" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="0" Grid.Row="1" Margin="0,0,10,0">
+                                <TextBlock Text="📊 额度显示" FontWeight="SemiBold" Foreground="#059669"/>
+                                <TextBlock Text="实时显示豆包+DOLA剩余额度" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Grid.Row="1" Margin="10,0,0,0">
+                                <TextBlock Text="🎯 任务中心" FontWeight="SemiBold" Foreground="#059669"/>
+                                <TextBlock Text="批量提交，失败自动重试" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 第2步：信号灯说明 -->
+                <Border x:Name="Step2" Background="White" CornerRadius="12" Padding="25" Margin="0,0,0,15"
+                        BorderBrush="#E5E7EB" BorderThickness="1" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="🚦 信号灯说明" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="16" Height="16" Fill="#22C55E" Margin="0,0,10,0"/>
+                                <TextBlock>
+                                    <Run Text="绿色" FontWeight="Bold" Foreground="#22C55E"/>
+                                    <Run Text=" - 正常在线，额度充足" Foreground="#374151"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="16" Height="16" Fill="#EAB308" Margin="0,0,10,0"/>
+                                <TextBlock>
+                                    <Run Text="黄色" FontWeight="Bold" Foreground="#EAB308"/>
+                                    <Run Text=" - 在线但额度低（≤2）" Foreground="#374151"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="16" Height="16" Fill="#EF4444" Margin="0,0,10,0"/>
+                                <TextBlock>
+                                    <Run Text="红色" FontWeight="Bold" Foreground="#EF4444"/>
+                                    <Run Text=" - 已掉线，需要重新登录" Foreground="#374151"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="16" Height="16" Fill="#9CA3AF" Margin="0,0,10,0"/>
+                                <TextBlock>
+                                    <Run Text="灰色" FontWeight="Bold" Foreground="#9CA3AF"/>
+                                    <Run Text=" - 未检测或初始化中" Foreground="#374151"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 第3步：快捷键 -->
+                <Border x:Name="Step3" Background="White" CornerRadius="12" Padding="25" Margin="0,0,0,15"
+                        BorderBrush="#E5E7EB" BorderThickness="1" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="⌨️ 快捷键" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <Border Grid.Column="0" Grid.Row="0" Background="#F3F4F6" Padding="8,4" CornerRadius="4" Margin="0,0,10,8">
+                                <TextBlock Text="Ctrl + N" FontFamily="Consolas" FontWeight="SemiBold"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Grid.Row="0" Text="新建账号" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                            
+                            <Border Grid.Column="0" Grid.Row="1" Background="#F3F4F6" Padding="8,4" CornerRadius="4" Margin="0,0,10,8">
+                                <TextBlock Text="Ctrl + T" FontFamily="Consolas" FontWeight="SemiBold"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Grid.Row="1" Text="新建任务" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                            
+                            <Border Grid.Column="0" Grid.Row="2" Background="#F3F4F6" Padding="8,4" CornerRadius="4" Margin="0,0,10,8">
+                                <TextBlock Text="Ctrl + R" FontFamily="Consolas" FontWeight="SemiBold"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Grid.Row="2" Text="刷新额度" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                            
+                            <Border Grid.Column="0" Grid.Row="3" Background="#F3F4F6" Padding="8,4" CornerRadius="4" Margin="0,0,10,0">
+                                <TextBlock Text="F1" FontFamily="Consolas" FontWeight="SemiBold"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Grid.Row="3" Text="显示此向导" VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 第4步：免责声明 -->
+                <Border x:Name="Step4" Background="#FEF3C7" CornerRadius="12" Padding="25" Margin="0,0,0,15"
+                        BorderBrush="#F59E0B" BorderThickness="1" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="⚠️ 免责声明" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" Foreground="#92400E"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#78350F" LineHeight="22">
+                            1. 本软件仅供学习研究使用，请遵守相关平台的服务条款。
+                            <LineBreak/>
+                            2. 使用本软件产生的任何后果由用户自行承担。
+                            <LineBreak/>
+                            3. 请勿用于商业用途或违反法律法规的活动。
+                            <LineBreak/>
+                            4. 账号安全由用户自行负责，请妥善保管登录信息。
+                        </TextBlock>
+                        <CheckBox x:Name="AgreeCheckBox" Content="我已阅读并同意上述条款" Margin="0,15,0,0" Foreground="#78350F"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- 底部按钮 -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Padding="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="PrevButton" Content="上一步" Click="PrevButton_Click"
+                        Padding="20,10" Margin="0,0,10,0" Background="#F3F4F6" BorderThickness="0"
+                        Visibility="Collapsed"/>
+                <Button x:Name="NextButton" Content="下一步" Click="NextButton_Click"
+                        Padding="20,10" Background="#3B82F6" Foreground="White" BorderThickness="0">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                <Button x:Name="FinishButton" Content="开始使用" Click="FinishButton_Click"
+                        Padding="20,10" Background="#10B981" Foreground="White" BorderThickness="0"
+                        Visibility="Collapsed">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

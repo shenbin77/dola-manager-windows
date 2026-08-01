@@ -1,0 +1,25 @@
+# 构建产物
+bin/
+obj/
+artifacts/
+backups/
+[Bb]uild*/
+*.user
+*.suo
+
+# 临时与反编译
+.tmp/
+*.tmp
+
+# 日志
+*.log
+
+# 本地敏感数据（账号/密钥本地存储）
+*.local
+secrets/
+
+# 大型二进制（ffmpeg 可自行下载）
+tools/ffmpeg/*.exe
+
+# 测试结果产物
+**/TestResults/
